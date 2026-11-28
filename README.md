@@ -1,6 +1,6 @@
 # Ayaz Arts Portfolio
 
-A responsive React, Vite and TypeScript-backed portfolio and inquiry shop for Ayaz Ekici. The app uses React Router for pages, GSAP + ScrollTrigger for subtle reveal motion, Lenis for desktop smooth scrolling, and Framer Motion for route transitions. Reduced-motion settings disable the heavier motion.
+A responsive Next.js App Router, TypeScript and Tailwind portfolio and inquiry shop for Ayaz Ekici. The app uses shadcn/ui for accessible controls, GSAP + ScrollTrigger for subtle reveal motion, Lenis for desktop smooth scrolling, and Framer Motion for route transitions. Reduced-motion settings disable the heavier motion.
 
 ## Add an artwork
 
@@ -19,4 +19,4 @@ The supplied `public/assets/img/` filenames are preserved as delivered. Do not r
 - `/resume` Printable resume (use the browser print dialog to save as PDF)
 - `/contact` Contact and mailto-based inquiry form
 
-The contact form validates fields with Zod, then opens the visitor’s email application; no contact data is stored by this static site. Add a server endpoint if direct delivery is needed later. The Graphic Design Specialist entry remains in `data/timeline.ts` with `showUnverified` disabled until its dates are confirmed.
+The contact form validates submissions with Zod in a server action, then offers a prefilled `mailto:` link for the visitor to send from their email application. No messages are stored or emailed by the site. The Graphic Design Specialist entry remains in `data/timeline.ts` with `showUnverified` disabled until its dates are confirmed.

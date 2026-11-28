@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -7,7 +9,7 @@ import Lenis from 'lenis'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function MotionLayer() {
-  const location = useLocation()
+  const pathname = usePathname()
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let lenis
@@ -27,7 +29,9 @@ export default function MotionLayer() {
             const distance = row.scrollWidth - row.clientWidth
             if (distance > 0) gsap.to(row, { x: -distance, ease: 'none', scrollTrigger: { trigger: row, start: 'top 35%', end: `+=${distance}`, pin: row, scrub: 1, invalidateOnRefresh: true } })
           })
-          gsap.to('.hero-image img', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: true } })
+          const hero = document.querySelector('.hero-home')
+          const heroImage = document.querySelector('.hero-image img')
+          if (hero && heroImage) gsap.to(heroImage, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
         }
         gsap.utils.toArray('[data-count]').forEach((counter) => {
           const target = Number(counter.dataset.count)
@@ -36,6 +40,6 @@ export default function MotionLayer() {
       }
     })
     return () => { ctx.revert(); ScrollTrigger.getAll().forEach((trigger) => trigger.kill()); if (frame) cancelAnimationFrame(frame); lenis?.destroy() }
-  }, [location.pathname])
+  }, [pathname])
   return null
 }
