@@ -42,7 +42,7 @@ button,a,input,textarea { font:inherit; } a { color:inherit; text-decoration:non
 .mobile-nav>p { margin-top:auto; color:var(--muted); font:10px var(--mono); text-transform:uppercase; }
 main { min-height:75vh; }
 .route-transition { min-height:70vh; }
-.route-loading { min-height:70vh; background:linear-gradient(90deg,var(--bg),var(--surface),var(--bg)); background-size:200% 100%; animation:loadingShimmer 1.4s ease-in-out infinite; }
+.route-loading { min-height:100svh; background:linear-gradient(90deg,var(--bg),var(--surface),var(--bg)); background-size:200% 100%; animation:loadingShimmer 1.4s ease-in-out infinite; }
 @keyframes loadingShimmer { to { background-position:-200% 0; } }
 .hero-home { position:relative; display:grid; grid-template-columns:.92fr 1.08fr; width:min(100%,var(--content)); min-height:min(760px,calc(100svh - 76px)); margin:0 auto; padding:40px 5vw 64px; }
 .hero-copy { position:relative; z-index:1; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:0 3.5vw 10px 0; }
