@@ -25,7 +25,7 @@ export function AboutIntro() {
         <h1 id="about-title" className="mt-3 font-display text-5xl leading-tight md:text-7xl">
           {artist.name}
         </h1>
-        <p className="mt-4 font-display text-2xl italic text-muted">{artist.subline}</p>
+        <p className="mt-4 font-display text-2xl font-medium text-muted">{artist.subline}</p>
 
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
           {artist.bio.map((paragraph) => (

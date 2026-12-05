@@ -48,7 +48,7 @@ export function Hero({ eyebrow, name, subline, image, imageAlt, children }: Hero
         <p className="hero-fade text-sm uppercase tracking-[0.2em] text-muted">{eyebrow}</p>
         <h1
           id="hero-title"
-          className="mt-6 font-display text-[clamp(3.25rem,10vw,9rem)] leading-[0.95] tracking-tight text-ink"
+          className="mt-6 font-display text-[clamp(3.5rem,12vw,11rem)] font-extrabold leading-[0.84] tracking-[-0.045em] text-ink"
         >
           {words.map((word) => (
             <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-top last:mr-0">
@@ -56,12 +56,13 @@ export function Hero({ eyebrow, name, subline, image, imageAlt, children }: Hero
             </span>
           ))}
         </h1>
-        <p className="hero-fade mt-6 font-display text-2xl italic text-muted md:text-3xl">{subline}</p>
+        <p className="hero-fade mt-6 font-display text-2xl font-medium text-muted md:text-3xl">{subline}</p>
         <div className="hero-fade mt-10 flex flex-wrap gap-3">{children}</div>
       </div>
 
-      <div className="md:col-span-5">
-        <div className="hero-frame relative overflow-hidden rounded-sm bg-surface">
+      <div className="relative md:col-span-5 md:mb-4 md:mr-4">
+        <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-accent" />
+        <div className="hero-frame relative overflow-hidden bg-surface">
           <Image
             src={image.src}
             width={image.width}

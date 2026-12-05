@@ -5,18 +5,19 @@
 }
 
 @theme {
-  --color-paper: light-dark(#f6f3ee, #0e0d0b);
-  --color-surface: light-dark(#fffdf9, #171512);
-  --color-ink: light-dark(#16130f, #f3eee6);
-  --color-muted: light-dark(#6b645a, #b3aa9d);
-  --color-line: light-dark(rgb(22 19 15 / 0.14), rgb(243 238 230 / 0.16));
-  --color-accent: light-dark(#2f3e9e, #a8b2ff);
-  --color-accent-2: light-dark(#7a3fa0, #cba6ec);
-  --color-gold: light-dark(#8a6b33, #d2b27a);
+  --color-paper: light-dark(#ecebe6, #111110);
+  --color-surface: light-dark(#ffffff, #1c1c19);
+  --color-ink: light-dark(#14140f, #f1f0ea);
+  --color-muted: light-dark(#55554e, #aeada5);
+  --color-line: light-dark(rgb(20 20 15 / 0.16), rgb(241 240 234 / 0.18));
+  --color-accent: light-dark(#2236c4, #8fa0ff);
+  --color-accent-2: light-dark(#14208f, #c3ccff);
+  --color-gold: light-dark(#ffb81c, #ffc94d);
+  --color-vermilion: light-dark(#ff5a2a, #ff7a4d);
   --color-danger: light-dark(#a4262c, #ff9b94);
-  --color-on-accent: light-dark(#ffffff, #0e0d0b);
+  --color-on-accent: light-dark(#ffffff, #111110);
 
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
   --animate-marquee: marquee 38s linear infinite;
@@ -44,7 +45,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-vermilion);
     outline-offset: 3px;
   }
 

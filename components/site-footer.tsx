@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-line print:hidden">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-3 md:px-8">
         <div>
-          <p className="font-display text-3xl text-ink">{artist.name}</p>
+          <p className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">{artist.name}</p>
           <p className="mt-3 text-muted">{artist.tagline}</p>
           <p className="mt-2 text-muted">Based in {artist.basedIn}</p>
         </div>

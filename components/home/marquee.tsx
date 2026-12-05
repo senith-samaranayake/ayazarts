@@ -5,8 +5,8 @@ type MarqueeProps = {
 // The list is rendered twice for a seamless loop. The second copy is hidden from assistive tech.
 export function Marquee({ items }: MarqueeProps) {
   return (
-    <div className="overflow-hidden border-y border-line py-6">
-      <div className="marquee-track flex w-max animate-marquee font-display text-3xl text-ink md:text-5xl">
+    <div className="overflow-hidden bg-accent py-5 text-on-accent">
+      <div className="marquee-track flex w-max animate-marquee font-display text-3xl font-extrabold uppercase tracking-tight md:text-6xl">
         {[false, true].map((duplicate) => (
           <ul key={String(duplicate)} className="flex shrink-0" aria-hidden={duplicate || undefined}>
             {items.map((item) => (

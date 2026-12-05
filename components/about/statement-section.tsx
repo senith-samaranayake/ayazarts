@@ -17,7 +17,7 @@ export function StatementSection() {
 
       <div className="mt-20 border-l-2 border-gold pl-6 md:ml-[calc(33.333%+1.5rem)]">
         <h3 className="text-sm uppercase tracking-[0.2em] text-muted">Vision</h3>
-        <p className="mt-4 max-w-3xl font-display text-3xl italic leading-snug text-ink md:text-4xl">{artist.vision}</p>
+        <p className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-snug tracking-tight text-ink md:text-4xl">{artist.vision}</p>
       </div>
     </section>
   );
