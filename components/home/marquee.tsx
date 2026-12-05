@@ -1,24 +1,28 @@
-type MarqueeProps = {
-  items: readonly string[];
-};
+import { Sparkle } from "@/components/illustrations/doodles";
+import { artist } from "@/data/artist";
 
-// The list is rendered twice for a seamless loop. The second copy is hidden from assistive tech.
-export function Marquee({ items }: MarqueeProps) {
+const TERMS = [...artist.mediums, "Painter", "Sculptor", "Visual Arts Teacher", "Event Organizer"];
+
+function MarqueeRun({ hidden = false }: { hidden?: boolean }) {
   return (
-    <div className="overflow-hidden bg-accent py-5 text-on-accent">
-      <div className="marquee-track flex w-max animate-marquee font-display text-3xl font-extrabold uppercase tracking-tight md:text-6xl">
-        {[false, true].map((duplicate) => (
-          <ul key={String(duplicate)} className="flex shrink-0" aria-hidden={duplicate || undefined}>
-            {items.map((item) => (
-              <li key={`${String(duplicate)}-${item}`} className="flex items-center whitespace-nowrap pr-10">
-                {item}
-                <span aria-hidden="true" className="ml-10 text-gold">
-                  ·
-                </span>
-              </li>
-            ))}
-          </ul>
-        ))}
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-10 pr-10">
+      {TERMS.map((term) => (
+        <li key={term} className="flex items-center gap-10">
+          <span className="font-display text-4xl font-semibold whitespace-nowrap md:text-5xl">{term}</span>
+          <Sparkle className="size-6 text-coral" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Marquee() {
+  return (
+    <div className="relative -rotate-1 overflow-hidden bg-primary py-6 text-primary-foreground">
+      <p className="sr-only">Mediums and roles: {TERMS.join(", ")}</p>
+      <div className="flex w-max animate-marquee">
+        <MarqueeRun />
+        <MarqueeRun hidden />
       </div>
     </div>
   );

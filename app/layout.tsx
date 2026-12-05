@@ -1,33 +1,48 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { DM_Sans, Fredoka, Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { artist } from "@/data/artist";
 import { SITE_URL } from "@/lib/site";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const fredoka = Fredoka({
   subsets: ["latin", "latin-ext"],
+  variable: "--font-fredoka",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-playfair",
+  style: ["normal", "italic"],
+  weight: ["400", "600"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${artist.name} · ${artist.brand}`,
+    default: `${artist.brand} · ${artist.name}`,
     template: `%s · ${artist.brand}`,
   },
-  description: artist.tagline,
-  applicationName: artist.brand,
-  authors: [{ name: artist.name, url: SITE_URL }],
+  description: artist.summary,
   icons: {
     icon: "/assets/img/favicon.png",
     apple: "/assets/img/apple-touch-icon.png",
@@ -35,11 +50,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: artist.brand,
-    locale: "en_US",
-    images: [{ url: "/assets/img/portfolio/h1.jpg", alt: "Acrylic painting by Ayaz Ekici" }],
-  },
-  twitter: {
-    card: "summary_large_image",
+    title: `${artist.brand} · ${artist.name}`,
+    description: artist.summary,
+    url: SITE_URL,
     images: ["/assets/img/portfolio/h1.jpg"],
   },
 };
@@ -48,24 +61,27 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ecebe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+    { media: "(prefers-color-scheme: light)", color: "#fff8f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d2141" },
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html
+      lang="en"
+      className={`${fredoka.variable} ${poppins.variable} ${playfair.variable} ${dmSans.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-[200] rounded-sm bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
           Skip to content
         </a>
         <SmoothScroll />
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />

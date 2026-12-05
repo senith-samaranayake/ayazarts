@@ -1,11 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Lightbox } from "@/components/gallery/lightbox";
 import type { Artwork } from "@/data/artworks";
-import { altText, filterArtworks, formatSize, galleryFilters, type GalleryFilterId } from "@/lib/artwork";
+import { altText, filterArtworks, formatSize, type GalleryFilterId } from "@/lib/artwork";
 import { cn } from "@/lib/format";
+
+const FILTERS: { id: GalleryFilterId; label: string }[] = [
+  { id: "all", label: "All works" },
+  { id: "vertical", label: "Vertical" },
+  { id: "square", label: "Square" },
+  { id: "large", label: "Large" },
+];
 
 type GalleryGridProps = {
   artworks: Artwork[];
@@ -14,73 +21,61 @@ type GalleryGridProps = {
 export function GalleryGrid({ artworks }: GalleryGridProps) {
   const [filter, setFilter] = useState<GalleryFilterId>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const visible = useMemo(() => filterArtworks(artworks, filter), [artworks, filter]);
-
-  const changeFilter = (next: GalleryFilterId) => {
-    setFilter(next);
-    setOpenIndex(null);
-  };
+  const visible = filterArtworks(artworks, filter);
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Filter works by shape" className="flex flex-wrap gap-2">
-          {galleryFilters().map((option) => {
-            const pressed = filter === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => changeFilter(option.id)}
-                className={cn(
-                  "min-h-11 rounded-full border px-5 text-sm transition-colors",
-                  pressed ? "border-ink bg-ink text-paper" : "border-line text-ink hover:border-ink",
-                )}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-        <p aria-live="polite" className="ml-auto text-sm text-muted">
-          {visible.length} {visible.length === 1 ? "work" : "works"}
-        </p>
+      <div role="group" aria-label="Filter artworks" className="mb-12 flex flex-wrap gap-3">
+        {FILTERS.map((option) => {
+          const pressed = filter === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={pressed}
+              onClick={() => setFilter(option.id)}
+              className={cn(
+                "min-h-11 rounded-full border-2 px-5 font-label text-sm font-semibold transition-colors",
+                pressed ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-blush",
+              )}
+            >
+              {option.label}
+            </button>
+          );
+        })}
       </div>
 
-      <ul className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
+      <ul className="columns-1 gap-8 sm:columns-2 lg:columns-3">
         {visible.map((artwork, index) => (
-          <li key={artwork.id} className="mb-6 break-inside-avoid">
+          <li key={artwork.id} className="mb-8 break-inside-avoid">
             <button
               type="button"
-              aria-haspopup="dialog"
               onClick={() => setOpenIndex(index)}
-              className="group relative block w-full overflow-hidden rounded-sm text-left"
+              aria-label={`Open ${artwork.title} (${formatSize(artwork)})`}
+              className="group block w-full text-left"
             >
-              <Image
-                src={artwork.image.src}
-                width={artwork.image.width}
-                height={artwork.image.height}
-                alt={altText(artwork)}
-                sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 92vw"
-                className="h-auto w-full bg-surface transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-              />
-              <span className="absolute inset-x-0 bottom-0 translate-y-full bg-ink/85 p-4 text-paper transition-transform duration-300 group-focus-visible:translate-y-0 group-hover:translate-y-0 motion-reduce:transition-none">
-                <span className="block font-display text-lg">{artwork.title}</span>
-                <span className="block text-sm opacity-80">{formatSize(artwork)}</span>
+              <span className="block overflow-hidden rounded-[1.75rem] bg-surface p-2 transition-transform duration-500 group-hover:-rotate-1 motion-reduce:transition-none">
+                <Image
+                  src={artwork.image.src}
+                  alt={altText(artwork)}
+                  width={artwork.image.width}
+                  height={artwork.image.height}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                  className="h-auto w-full rounded-[1.25rem]"
+                />
+              </span>
+              <span className="mt-4 flex flex-col gap-1">
+                <span className="font-display text-xl font-medium">{artwork.title}</span>
+                <span className="text-sm text-muted-foreground">{formatSize(artwork)}</span>
               </span>
             </button>
           </li>
         ))}
       </ul>
 
-      <Lightbox
-        items={visible}
-        index={openIndex}
-        onNavigate={setOpenIndex}
-        onClose={() => setOpenIndex(null)}
-      />
+      {visible.length === 0 && <p className="text-muted-foreground">No works match this filter yet.</p>}
+
+      <Lightbox artworks={visible} index={openIndex} onIndexChange={setOpenIndex} />
     </>
   );
 }

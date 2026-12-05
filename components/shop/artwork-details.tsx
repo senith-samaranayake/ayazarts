@@ -1,65 +1,58 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { Artwork } from "@/data/artworks";
-import { formatSize, orientationOf, priceLabel, statusLabel } from "@/lib/artwork";
-import { artworkMailtoUrl, artworkWhatsAppUrl } from "@/lib/inquiry";
 import { ButtonLink } from "@/components/ui/button-link";
 import { StatusBadge } from "@/components/ui/status-badge";
+import type { Artwork } from "@/data/artworks";
+import { altText, formatSize, priceLabel } from "@/lib/artwork";
+import { artworkMailtoUrl, artworkWhatsAppUrl } from "@/lib/inquiry";
 
-type ArtworkDetailsProps = {
-  artwork: Artwork;
-  previous: Artwork;
-  next: Artwork;
-};
-
-const ORIENTATION_LABELS = { vertical: "Vertical", square: "Square", horizontal: "Horizontal" } as const;
-
-export function ArtworkDetails({ artwork, previous, next }: ArtworkDetailsProps) {
-  const specs = [
-    { label: "Medium", value: artwork.medium },
-    { label: "Dimensions", value: formatSize(artwork) },
-    { label: "Format", value: ORIENTATION_LABELS[orientationOf(artwork)] },
-    { label: "Status", value: statusLabel(artwork.status) },
-    { label: "Price", value: priceLabel(artwork) },
-  ];
-
+export function ArtworkDetails({ artwork }: { artwork: Artwork }) {
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex items-center gap-3">
-        <StatusBadge status={artwork.status} />
+    <article className="mx-auto grid max-w-7xl items-start gap-12 px-5 pt-10 pb-28 md:grid-cols-12 md:gap-16 md:px-8 md:pt-16 md:pb-24">
+      <div className="relative md:col-span-7">
+        <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-blush" aria-hidden="true" />
+        <Image
+          src={artwork.image.src}
+          alt={altText(artwork)}
+          width={artwork.image.width}
+          height={artwork.image.height}
+          priority
+          sizes="(min-width: 768px) 55vw, 92vw"
+          className="relative h-auto w-full rounded-[2.5rem] border-4 border-paper"
+        />
       </div>
 
-      <dl className="divide-y divide-line border-y border-line">
-        {specs.map((spec) => (
-          <div key={spec.label} className="flex items-baseline justify-between gap-6 py-3">
-            <dt className="text-sm text-muted">{spec.label}</dt>
-            <dd className="text-right font-medium text-ink">{spec.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="flex flex-col gap-7 md:col-span-5 md:sticky md:top-28">
+        <Link href="/shop" className="inline-flex min-h-11 w-fit items-center font-label text-sm font-semibold text-primary underline-offset-4 hover:underline">
+          ← Back to the shop
+        </Link>
 
-      <section id="inquire" aria-labelledby="inquire-title" className="scroll-mt-24">
-        <h2 id="inquire-title" className="font-display text-3xl">
-          Inquire about this work
-        </h2>
-        <p className="mt-3 leading-relaxed text-muted">
-          Send a message on WhatsApp for the fastest reply, or write by email. Prices are agreed directly with the artist.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href={artworkWhatsAppUrl(artwork)}>Inquire on WhatsApp</ButtonLink>
-          <ButtonLink href={artworkMailtoUrl(artwork)} variant="secondary">
-            Email the artist
-          </ButtonLink>
+        <div className="flex flex-col gap-4">
+          <h1 className="font-display text-5xl leading-[1] font-semibold text-balance md:text-6xl">{artwork.title}</h1>
+          <StatusBadge status={artwork.status} className="w-fit" />
         </div>
-      </section>
 
-      <nav aria-label="Other works" className="flex justify-between gap-4 border-t border-line pt-6 text-sm">
-        <Link href={`/shop/${previous.slug}`} className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:underline">
-          ← {previous.title}
-        </Link>
-        <Link href={`/shop/${next.slug}`} className="inline-flex min-h-11 items-center text-right text-ink underline-offset-4 hover:underline">
-          {next.title} →
-        </Link>
-      </nav>
-    </div>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-base">
+          <dt className="font-label text-sm font-semibold text-muted-foreground">Medium</dt>
+          <dd>{artwork.medium}</dd>
+          <dt className="font-label text-sm font-semibold text-muted-foreground">Size</dt>
+          <dd>{formatSize(artwork)}</dd>
+          <dt className="font-label text-sm font-semibold text-muted-foreground">Price</dt>
+          <dd className="font-semibold text-primary">{priceLabel(artwork)}</dd>
+        </dl>
+
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={artworkWhatsAppUrl(artwork)} variant="coral" external>
+            Inquire on WhatsApp
+          </ButtonLink>
+          <a
+            href={artworkMailtoUrl(artwork)}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-primary px-6 font-label text-sm font-semibold text-primary hover:bg-blush"
+          >
+            Inquire by email
+          </a>
+        </div>
+      </div>
+    </article>
   );
 }

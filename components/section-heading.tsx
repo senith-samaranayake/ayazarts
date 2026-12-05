@@ -1,23 +1,24 @@
 import { cn } from "@/lib/format";
 
 type SectionHeadingProps = {
-  eyebrow?: string;
+  index?: string;
+  eyebrow: string;
   title: string;
-  id: string;
-  description?: string;
-  as?: "h1" | "h2";
+  id?: string;
+  align?: "left" | "center";
   className?: string;
 };
 
-export function SectionHeading({ eyebrow, title, id, description, as = "h2", className }: SectionHeadingProps) {
-  const Heading = as;
+export function SectionHeading({ index, eyebrow, title, id, align = "left", className }: SectionHeadingProps) {
   return (
-    <header className={cn("max-w-3xl", className)}>
-      {eyebrow && <p className="text-sm uppercase tracking-[0.2em] text-muted">{eyebrow}</p>}
-      <Heading id={id} className="mt-3 font-display text-4xl leading-tight text-ink md:text-6xl">
+    <div className={cn("flex flex-col gap-3", align === "center" && "items-center text-center", className)}>
+      <p className="flex items-center gap-3 font-label text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">
+        {index && <span className="font-display text-lg tracking-normal text-coral">{index}</span>}
+        {eyebrow}
+      </p>
+      <h2 id={id} className="font-display text-4xl leading-[1.05] font-semibold text-balance md:text-6xl">
         {title}
-      </Heading>
-      {description && <p className="mt-5 text-lg leading-relaxed text-muted">{description}</p>}
-    </header>
+      </h2>
+    </div>
   );
 }

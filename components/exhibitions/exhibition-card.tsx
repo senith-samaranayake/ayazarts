@@ -1,23 +1,29 @@
-import { ButtonLink } from "@/components/ui/button-link";
 import type { Exhibition } from "@/data/exhibitions";
+import { cn } from "@/lib/format";
 
-type ExhibitionCardProps = {
-  exhibition: Exhibition;
-};
+const COLORS = ["bg-blush", "bg-muted-blue", "bg-beige"];
 
-export function ExhibitionCard({ exhibition }: ExhibitionCardProps) {
+export function ExhibitionCard({ exhibition, index }: { exhibition: Exhibition; index: number }) {
+  const dateLabel = exhibition.date.includes("[confirm]") ? "Date to be confirmed" : exhibition.date;
+
   return (
-    <li className="flex flex-col gap-3 border-t border-gold pt-6">
-      <p className="text-sm uppercase tracking-[0.15em] text-muted">{exhibition.date}</p>
-      <h3 className="font-display text-2xl leading-tight text-ink">{exhibition.title}</h3>
-      {exhibition.role && <p className="text-sm font-medium text-ink">Role: {exhibition.role}</p>}
-      <p className="text-muted">{exhibition.venue}</p>
-      <p className="leading-relaxed">{exhibition.description}</p>
-      <div className="mt-auto pt-2">
-        <ButtonLink href={exhibition.href} variant="ghost" ariaLabel={`${exhibition.linkLabel}: ${exhibition.title}`}>
-          {exhibition.linkLabel}
-        </ButtonLink>
+    <li className={cn("flex flex-col gap-5 rounded-[2rem] p-8 md:p-10", COLORS[index % COLORS.length])}>
+      <p className="font-display text-3xl font-semibold text-primary">{dateLabel}</p>
+      <div className="flex flex-col gap-2">
+        <h2 className="font-display text-2xl leading-snug font-medium">{exhibition.title}</h2>
+        {exhibition.role && <p className="font-label text-sm font-semibold">{exhibition.role}</p>}
+        <p className="text-base text-muted-foreground">{exhibition.venue}</p>
       </div>
+      <p className="text-base leading-relaxed">{exhibition.description}</p>
+      <a
+        href={exhibition.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-auto inline-flex min-h-11 w-fit items-center font-label text-sm font-semibold text-primary underline-offset-4 hover:underline"
+      >
+        {exhibition.linkLabel}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
     </li>
   );
 }

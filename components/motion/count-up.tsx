@@ -1,48 +1,50 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useEffect, useRef, useState } from "react";
 import { motionAllowed } from "@/lib/motion";
 
 type CountUpProps = {
-  to: number;
+  value: number;
   suffix?: string;
+  duration?: number;
+  className?: string;
 };
 
-// The real number is server-rendered, so it reads correctly without JavaScript or reduced motion.
-export function CountUp({ to, suffix = "" }: CountUpProps) {
-  const valueRef = useRef<HTMLSpanElement>(null);
+export function CountUp({ value, suffix = "", duration = 1.6, className }: CountUpProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState(value);
 
-  useLayoutEffect(() => {
-    const element = valueRef.current;
-    if (!element || !motionAllowed()) return;
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !motionAllowed()) return;
 
-    const counter = { value: 0 };
-    element.textContent = "0";
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: element,
-        start: "top 90%",
-        once: true,
-        onEnter: () =>
-          gsap.to(counter, {
-            value: to,
-            duration: 1.6,
-            ease: "power2.out",
-            onUpdate: () => {
-              element.textContent = String(Math.round(counter.value));
-            },
-          }),
-      });
-    }, element);
+      const start = performance.now();
+      setDisplay(0);
 
-    return () => ctx.revert();
-  }, [to]);
+      const step = (now: number) => {
+        const progress = Math.min((now - start) / (duration * 1000), 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplay(Math.round(value * eased));
+        if (progress < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    });
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value, duration]);
 
   return (
-    <span className="font-display text-5xl tabular-nums text-ink md:text-6xl">
-      <span ref={valueRef}>{to}</span>
+    <span ref={ref} className={className}>
+      {String(display).padStart(2, "0")}
       {suffix}
     </span>
   );

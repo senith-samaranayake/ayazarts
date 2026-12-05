@@ -1,63 +1,37 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { AboutTeaser } from "@/components/home/about-teaser";
-import { CommissionBand } from "@/components/home/commission-band";
+import { ClosingCta } from "@/components/home/closing-cta";
 import { ExhibitionsTeaser } from "@/components/home/exhibitions-teaser";
-import { JourneyStrip } from "@/components/home/journey-strip";
 import { Marquee } from "@/components/home/marquee";
+import { StatsBand } from "@/components/home/stats-band";
 import { FeaturedGallery } from "@/components/motion/featured-gallery";
 import { Hero } from "@/components/motion/hero";
 import { JsonLd } from "@/components/json-ld";
+import { SectionHeading } from "@/components/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
-import { artist } from "@/data/artist";
 import { featuredArtworks } from "@/data/artworks";
-import { altText } from "@/lib/artwork";
 import { personJsonLd } from "@/lib/json-ld";
 
-export const metadata: Metadata = {
-  title: { absolute: `${artist.name} · Painter, Sculptor & Visual Arts Teacher` },
-  description:
-    "Acrylic paintings, sculpture and visual arts teaching by Ayaz Ekici, based in Abu Dhabi. View the gallery, shop originals and commission a piece.",
-  alternates: { canonical: "/" },
-};
-
-const MARQUEE_ITEMS = ["Acrylic", "Oil", "Mural", "Sculpture", "Graffiti"];
-
 export default function HomePage() {
-  const [heroArtwork] = featuredArtworks;
-
   return (
     <>
       <JsonLd data={personJsonLd()} />
+      <Hero />
+      <Marquee />
 
-      <Hero
-        eyebrow={artist.basedIn}
-        name={artist.name}
-        subline={artist.subline}
-        image={heroArtwork.image}
-        imageAlt={altText(heroArtwork)}
-      >
-        <ButtonLink href="/gallery">View the gallery</ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">
-          Commission a piece
-        </ButtonLink>
-      </Hero>
-
-      <Marquee items={MARQUEE_ITEMS} />
-
-      <FeaturedGallery artworks={featuredArtworks} />
+      <section aria-labelledby="featured-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8">
+        <div className="mb-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading index="01" eyebrow="Selected works" title="Featured paintings" id="featured-title" />
+          <ButtonLink href="/gallery" variant="outline">
+            View the full gallery
+          </ButtonLink>
+        </div>
+        <FeaturedGallery artworks={featuredArtworks} />
+      </section>
 
       <AboutTeaser />
-
-      <JourneyStrip />
-
+      <StatsBand />
       <ExhibitionsTeaser />
-
-      <CommissionBand />
-
-      <p className="sr-only">
-        Looking for originals? Visit the <Link href="/shop">shop</Link>.
-      </p>
+      <ClosingCta />
     </>
   );
 }

@@ -1,77 +1,109 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
-import type { ArtworkImage } from "@/data/artworks";
-import { gsap } from "@/lib/gsap";
-import { EASE_OUT, motionAllowed } from "@/lib/motion";
+import { useEffect, useRef } from "react";
+import { Blob, Cloud, Flower, LoopCircle, Sparkle, Squiggle } from "@/components/illustrations/doodles";
+import { ButtonLink } from "@/components/ui/button-link";
+import { artist } from "@/data/artist";
+import { getArtworkBySlug } from "@/data/artworks";
+import { altText } from "@/lib/artwork";
+import { EASE_OUT, gsap, motionAllowed } from "@/lib/motion";
 
-type HeroProps = {
-  eyebrow: string;
-  name: string;
-  subline: string;
-  image: ArtworkImage;
-  imageAlt: string;
-  children: ReactNode;
-};
+const FEATURED_SLUG = "the-poppy";
 
-export function Hero({ eyebrow, name, subline, image, imageAlt, children }: HeroProps) {
+export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  const artwork = getArtworkBySlug(FEATURED_SLUG);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const root = rootRef.current;
     if (!root || !motionAllowed()) return;
 
     const ctx = gsap.context(() => {
-      gsap.from(".hero-word", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 });
-      gsap.from(".hero-frame", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "expo.out", delay: 0.2 });
-      gsap.from(".hero-fade", { opacity: 0, y: 24, duration: 0.9, ease: EASE_OUT, stagger: 0.08, delay: 0.6 });
-      gsap.to(".hero-image", {
-        yPercent: -8,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-      });
+      gsap.from("[data-hero-line]", { y: 48, opacity: 0, duration: 0.9, ease: EASE_OUT, stagger: 0.12 });
+      gsap.from("[data-hero-portrait]", { scale: 0.9, rotate: -3, opacity: 0, duration: 1.2, ease: EASE_OUT, delay: 0.2 });
+      gsap.from("[data-hero-card]", { y: 60, rotate: 8, opacity: 0, duration: 1.1, ease: EASE_OUT, delay: 0.6 });
+      gsap.to("[data-hero-float]", { y: -14, yoyo: true, repeat: -1, duration: 3.2, ease: "sine.inOut", stagger: 0.4 });
     }, root);
 
     return () => ctx.revert();
   }, []);
 
-  const words = name.split(" ");
-
   return (
-    <section
-      ref={rootRef}
-      aria-labelledby="hero-title"
-      className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 md:grid-cols-12 md:gap-10 md:px-8 md:py-20"
-    >
-      <div className="md:col-span-7">
-        <p className="hero-fade text-sm uppercase tracking-[0.2em] text-muted">{eyebrow}</p>
-        <h1
-          id="hero-title"
-          className="mt-6 font-display text-[clamp(3.5rem,12vw,11rem)] font-extrabold leading-[0.84] tracking-[-0.045em] text-ink"
-        >
-          {words.map((word) => (
-            <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-top last:mr-0">
-              <span className="hero-word inline-block">{word}</span>
-            </span>
-          ))}
-        </h1>
-        <p className="hero-fade mt-6 font-display text-2xl font-medium text-muted md:text-3xl">{subline}</p>
-        <div className="hero-fade mt-10 flex flex-wrap gap-3">{children}</div>
-      </div>
+    <section ref={rootRef} aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-20 md:grid-cols-12 md:px-8 md:pt-20 md:pb-28">
+        <div className="flex flex-col gap-8 md:col-span-6">
+          <p data-hero-line className="flex items-center gap-3 font-label text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            <span className="inline-block size-2 rounded-full bg-coral" aria-hidden="true" />
+            Abu Dhabi, UAE
+          </p>
 
-      <div className="relative md:col-span-5 md:mb-4 md:mr-4">
-        <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-accent" />
-        <div className="hero-frame relative overflow-hidden bg-surface">
-          <Image
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={imageAlt}
-            priority
-            sizes="(min-width: 768px) 40vw, 92vw"
-            className="hero-image h-auto w-full scale-[1.08]"
-          />
+          <h1 id="hero-title" className="font-display font-semibold leading-[0.9] text-balance">
+            <span data-hero-line className="block text-[clamp(4.5rem,13vw,10rem)] text-primary">
+              Hello!
+            </span>
+            <span data-hero-line className="mt-4 block text-[clamp(2.25rem,6vw,4.5rem)] text-foreground">
+              I&apos;m Ayaz.
+            </span>
+          </h1>
+
+          <p data-hero-line className="max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            {artist.summary}
+          </p>
+
+          <p data-hero-line className="font-display text-xl font-medium text-foreground">
+            Painter · Sculptor · Professional Visual Arts Teacher · Event Organizer
+          </p>
+
+          <div data-hero-line className="flex flex-wrap gap-4">
+            <ButtonLink href="/gallery" variant="primary">
+              Explore my art
+            </ButtonLink>
+            <ButtonLink href="/about" variant="outline">
+              Meet the artist
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-md md:col-span-6 md:max-w-none">
+          <Cloud data-hero-float className="pointer-events-none absolute -top-10 -left-6 w-36 text-muted-blue md:w-48" />
+          <Blob className="pointer-events-none absolute -right-8 top-6 w-56 text-blush md:w-72" />
+          <Flower data-hero-float className="pointer-events-none absolute -top-4 right-4 size-16 text-coral md:size-24" />
+          <Sparkle data-hero-float className="pointer-events-none absolute top-1/3 -left-4 size-8 text-beige" />
+          <LoopCircle className="pointer-events-none absolute -bottom-6 -right-2 hidden w-40 text-primary md:block" />
+
+          <div data-hero-portrait className="relative aspect-square overflow-hidden rounded-t-full rounded-b-[2.5rem] border-8 border-paper bg-surface shadow-[10px_10px_0_var(--coral)]">
+            <Image
+              src="/assets/img/about.jpg"
+              alt={`Portrait of ${artist.name}, visual artist`}
+              width={1200}
+              height={1200}
+              priority
+              sizes="(min-width: 768px) 40vw, 90vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          {artwork && (
+            <figure
+              data-hero-card
+              className="absolute -bottom-10 -left-4 w-36 rotate-[-6deg] rounded-2xl border-4 border-paper bg-card p-2 shadow-lg md:-left-12 md:w-48"
+            >
+              <Image
+                src={artwork.image.src}
+                alt={altText(artwork)}
+                width={artwork.image.width}
+                height={artwork.image.height}
+                sizes="200px"
+                className="h-auto w-full rounded-xl"
+              />
+              <figcaption className="px-1 pt-2 font-label text-xs font-semibold text-muted-foreground">
+                {artwork.title}
+              </figcaption>
+            </figure>
+          )}
+
+          <Squiggle data-hero-float className="pointer-events-none absolute -right-2 bottom-2 w-24 text-coral md:w-32" />
         </div>
       </div>
     </section>

@@ -1,117 +1,138 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { sendInquiry } from "@/app/contact/actions";
 import { initialContactState } from "@/lib/contact";
 
-const FIELD_CLASSES =
-  "mt-2 w-full rounded-sm border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none";
+type FieldProps = {
+  id: string;
+  label: string;
+  name: "name" | "email" | "message";
+  defaultValue?: string;
+  errors?: string[];
+  type?: "text" | "email";
+  multiline?: boolean;
+  autoComplete?: string;
+};
 
-export function ContactForm() {
-  const [state, formAction, isPending] = useActionState(sendInquiry, initialContactState);
-  const errors = state.fieldErrors ?? {};
+function Field({ id, label, name, defaultValue, errors, type = "text", multiline = false, autoComplete }: FieldProps) {
+  const errorId = `${id}-error`;
+  const hasError = Boolean(errors?.length);
+  const inputClasses =
+    "w-full rounded-2xl border-2 bg-paper px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none";
 
   return (
-    <form action={formAction} noValidate className="grid gap-6">
-      {/* Honeypot: real visitors never see or fill this field. */}
-      <div hidden>
-        <label>
-          Leave this field empty
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
-
-      <div>
-        <label htmlFor="contact-name" className="text-sm font-medium text-ink">
-          Name
-        </label>
-        <input
-          id="contact-name"
-          name="name"
-          type="text"
-          autoComplete="name"
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="font-label text-sm font-semibold">
+        {label}
+      </label>
+      {multiline ? (
+        <textarea
+          id={id}
+          name={name}
+          rows={6}
           required
-          defaultValue={state.values.name}
-          aria-invalid={errors.name ? true : undefined}
-          aria-describedby={errors.name ? "contact-name-error" : undefined}
-          className={FIELD_CLASSES}
+          minLength={10}
+          maxLength={2000}
+          defaultValue={defaultValue}
+          aria-invalid={hasError}
+          aria-describedby={hasError ? errorId : undefined}
+          className={`${inputClasses} ${hasError ? "border-danger" : "border-border"}`}
         />
-        {errors.name && (
-          <p id="contact-name-error" className="mt-2 text-sm text-danger">
-            {errors.name[0]}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="contact-email" className="text-sm font-medium text-ink">
-          Email
-        </label>
+      ) : (
         <input
-          id="contact-email"
+          id={id}
+          name={name}
+          type={type}
+          required
+          autoComplete={autoComplete}
+          defaultValue={defaultValue}
+          aria-invalid={hasError}
+          aria-describedby={hasError ? errorId : undefined}
+          className={`${inputClasses} ${hasError ? "border-danger" : "border-border"}`}
+        />
+      )}
+      {hasError && (
+        <p id={errorId} className="text-sm font-semibold text-danger">
+          {errors?.[0]}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function ContactForm() {
+  const [state, formAction, pending] = useActionState(sendInquiry, initialContactState);
+  const ids = { name: useId(), email: useId(), message: useId() };
+
+  return (
+    <div className="flex flex-col gap-8 rounded-[2.5rem] bg-card p-6 shadow-[8px_8px_0_var(--blush)] md:p-10">
+      <form action={formAction} className="flex flex-col gap-6">
+        <Field
+          id={ids.name}
+          label="Your name"
+          name="name"
+          autoComplete="name"
+          defaultValue={state.values.name}
+          errors={state.fieldErrors?.name}
+        />
+        <Field
+          id={ids.email}
+          label="Email"
           name="email"
           type="email"
           autoComplete="email"
-          required
           defaultValue={state.values.email}
-          aria-invalid={errors.email ? true : undefined}
-          aria-describedby={errors.email ? "contact-email-error" : undefined}
-          className={FIELD_CLASSES}
+          errors={state.fieldErrors?.email}
         />
-        {errors.email && (
-          <p id="contact-email-error" className="mt-2 text-sm text-danger">
-            {errors.email[0]}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="contact-message" className="text-sm font-medium text-ink">
-          Message
-        </label>
-        <textarea
-          id="contact-message"
+        <Field
+          id={ids.message}
+          label="Message"
           name="message"
-          rows={6}
-          required
+          multiline
           defaultValue={state.values.message}
-          aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className={FIELD_CLASSES}
+          errors={state.fieldErrors?.message}
         />
-        {errors.message && (
-          <p id="contact-message-error" className="mt-2 text-sm text-danger">
-            {errors.message[0]}
+
+        <div className="hidden" aria-hidden="true">
+          <label>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
+        {state.status === "error" && (
+          <p role="alert" className="font-semibold text-danger">
+            {state.message}
           </p>
         )}
-      </div>
 
-      <div className="flex flex-col gap-4">
         <button
           type="submit"
-          disabled={isPending}
-          className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-6 text-sm font-medium text-on-accent hover:bg-accent-2 disabled:opacity-60"
+          disabled={pending}
+          className="inline-flex min-h-12 w-fit items-center rounded-full bg-primary px-8 font-label text-sm font-semibold text-primary-foreground shadow-[5px_5px_0_var(--coral)] transition hover:-translate-y-0.5 disabled:opacity-60 motion-reduce:transition-none"
         >
-          {isPending ? "Preparing your message…" : "Send message"}
+          {pending ? "Preparing…" : "Send message"}
         </button>
-        <p className="text-sm text-muted">
-          Your message opens in your own email app. Nothing is stored on this website.
-        </p>
-      </div>
+      </form>
 
       <div role="status" aria-live="polite">
-        {state.status === "error" && <p className="text-sm text-danger">{state.message}</p>}
         {state.status === "success" && (
-          <div className="space-y-3 rounded-sm border border-line p-4">
-            <p className="text-ink">Thank you. Your email app should open with your message ready to send.</p>
-            {state.mailtoHref && (
-              <a href={state.mailtoHref} className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4">
-                Open my email app
+          <div className="flex flex-col gap-3 rounded-2xl bg-muted-blue p-6">
+            <p className="font-display text-2xl font-medium text-primary">Thank you. Your message is ready.</p>
+            {state.mailtoHref ? (
+              <a
+                href={state.mailtoHref}
+                className="inline-flex min-h-11 w-fit items-center font-label text-sm font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Open your email app to send it
               </a>
+            ) : (
+              <p className="text-base">Ayaz will get back to you soon.</p>
             )}
           </div>
         )}
       </div>
-    </form>
+    </div>
   );
 }

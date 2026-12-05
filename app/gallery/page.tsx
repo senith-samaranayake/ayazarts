@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
-import { SectionHeading } from "@/components/section-heading";
 import { artworks } from "@/data/artworks";
 import { galleryIntro } from "@/data/copy";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Acrylic paintings by Ayaz Ekici. Filter by shape and open any work to view it larger.",
-  alternates: { canonical: "/gallery" },
+  description: galleryIntro,
 };
 
 export default function GalleryPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-24 pt-16 md:px-8 md:pt-24">
-      <SectionHeading as="h1" id="gallery-title" eyebrow="Gallery" title="Acrylic paintings" description={galleryIntro} />
-      <section aria-labelledby="gallery-title" className="mt-14">
-        <GalleryGrid artworks={[...artworks]} />
-      </section>
-    </div>
+    <section className="mx-auto max-w-7xl px-5 pt-14 pb-24 md:px-8 md:pt-20">
+      <header className="mb-14 flex max-w-3xl flex-col gap-6">
+        <p className="font-label text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">Gallery</p>
+        <h1 className="font-display text-6xl leading-[0.95] font-semibold text-balance md:text-8xl">
+          Acrylic <span className="text-coral">paintings</span>
+        </h1>
+        <p className="text-lg leading-relaxed text-muted-foreground">{galleryIntro}</p>
+      </header>
+
+      <GalleryGrid artworks={artworks} />
+    </section>
   );
 }

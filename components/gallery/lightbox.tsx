@@ -2,133 +2,120 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import type { KeyboardEvent } from "react";
+import { useEffect, useRef } from "react";
 import type { Artwork } from "@/data/artworks";
-import { altText, formatSize, statusLabel } from "@/lib/artwork";
-
-const SWIPE_THRESHOLD_PX = 50;
+import { altText, formatSize } from "@/lib/artwork";
+import { artworkWhatsAppUrl } from "@/lib/inquiry";
 
 type LightboxProps = {
-  items: Artwork[];
+  artworks: Artwork[];
   index: number | null;
-  onNavigate: (index: number) => void;
-  onClose: () => void;
+  onIndexChange: (index: number | null) => void;
 };
 
-// Native <dialog> supplies focus trapping, Escape to close and the inert page behind it.
-export function Lightbox({ items, index, onNavigate, onClose }: LightboxProps) {
+export function Lightbox({ artworks, index, onIndexChange }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const swipeStartX = useRef<number | null>(null);
-  const isOpen = index !== null;
-  const artwork = index === null ? undefined : items[index];
+  const artwork = index !== null ? artworks[index] : undefined;
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (isOpen && !dialog.open) dialog.showModal();
-    if (!isOpen && dialog.open) dialog.close();
-  }, [isOpen]);
 
-  const step = (delta: number) => {
-    if (index === null || items.length === 0) return;
-    onNavigate((index + delta + items.length) % items.length);
-  };
+    if (artwork && !dialog.open) dialog.showModal();
+    if (!artwork && dialog.open) dialog.close();
+  }, [artwork]);
+
+  if (index === null || !artwork) {
+    return <dialog ref={dialogRef} onClose={() => onIndexChange(null)} aria-label="Artwork viewer" />;
+  }
+
+  const hasPrevious = index > 0;
+  const hasNext = index < artworks.length - 1;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      step(1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      step(-1);
-    }
-  };
-
-  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) dialogRef.current?.close();
-  };
-
-  const handlePointerUp = (event: PointerEvent<HTMLDialogElement>) => {
-    if (swipeStartX.current === null) return;
-    const deltaX = event.clientX - swipeStartX.current;
-    swipeStartX.current = null;
-    if (Math.abs(deltaX) > SWIPE_THRESHOLD_PX) step(deltaX < 0 ? 1 : -1);
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === "ArrowLeft" && hasPrevious) onIndexChange(index - 1);
+    if (event.key === "ArrowRight" && hasNext) onIndexChange(index + 1);
   };
 
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose}
+      onClose={() => onIndexChange(null)}
       onKeyDown={handleKeyDown}
-      onClick={handleBackdropClick}
-      onPointerDown={(event) => {
-        swipeStartX.current = event.clientX;
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialogRef.current?.close();
       }}
-      onPointerUp={handlePointerUp}
-      aria-labelledby="lightbox-title"
-      className="m-auto w-[min(96vw,72rem)] max-w-none bg-paper p-0 text-ink backdrop:bg-ink/85 open:flex open:flex-col"
+      aria-label={artwork.title}
+      className="m-auto max-h-[92dvh] w-[min(96vw,64rem)] overflow-visible rounded-[2rem] bg-background p-0 text-foreground backdrop:bg-primary/60"
     >
-      {artwork && index !== null && (
-        <>
-          <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <p aria-live="polite" className="text-sm tabular-nums text-muted">
-              {index + 1} of {items.length}
+      <div className="flex max-h-[92dvh] flex-col gap-6 overflow-y-auto p-5 md:p-8">
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-label text-sm font-semibold text-muted-foreground">
+            {index + 1} / {artworks.length}
+          </p>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            className="min-h-11 rounded-full border-2 border-primary px-5 font-label text-sm font-semibold text-primary hover:bg-blush"
+          >
+            Close
+          </button>
+        </div>
+
+        <Image
+          src={artwork.image.src}
+          alt={altText(artwork)}
+          width={artwork.image.width}
+          height={artwork.image.height}
+          sizes="(min-width: 1024px) 60vw, 92vw"
+          className="mx-auto h-auto max-h-[60dvh] w-auto max-w-full rounded-[1.5rem]"
+        />
+
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-1">
+            <p className="font-display text-3xl font-semibold">{artwork.title}</p>
+            <p className="text-base text-muted-foreground">
+              {artwork.medium} · {formatSize(artwork)}
             </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => dialogRef.current?.close()}
-              className="min-h-11 px-3 text-sm font-medium text-ink"
+              onClick={() => onIndexChange(index - 1)}
+              disabled={!hasPrevious}
+              className="min-h-11 rounded-full border-2 border-border px-5 font-label text-sm font-semibold disabled:opacity-40"
             >
-              Close
+              Previous
             </button>
+            <button
+              type="button"
+              onClick={() => onIndexChange(index + 1)}
+              disabled={!hasNext}
+              className="min-h-11 rounded-full border-2 border-border px-5 font-label text-sm font-semibold disabled:opacity-40"
+            >
+              Next
+            </button>
+            <Link
+              href={`/shop/${artwork.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-label text-sm font-semibold text-primary-foreground"
+            >
+              View details
+            </Link>
+            <a
+              href={artworkWhatsAppUrl(artwork)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded-full bg-coral px-5 font-label text-sm font-semibold text-on-coral"
+            >
+              Inquire
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
-
-          <div className="flex items-center justify-center bg-surface p-4 md:p-8">
-            <Image
-              key={artwork.id}
-              src={artwork.image.src}
-              width={artwork.image.width}
-              height={artwork.image.height}
-              alt={altText(artwork)}
-              sizes="96vw"
-              className="h-auto max-h-[66svh] w-auto max-w-full"
-            />
-          </div>
-
-          <div className="flex flex-col gap-5 p-5 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 id="lightbox-title" className="font-display text-3xl">
-                {artwork.title}
-              </h2>
-              <p className="mt-1 text-sm text-muted">
-                {artwork.medium} · {formatSize(artwork)} · {statusLabel(artwork.status)}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                className="min-h-11 rounded-sm border border-line px-5 text-sm font-medium hover:border-ink"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                className="min-h-11 rounded-sm border border-line px-5 text-sm font-medium hover:border-ink"
-              >
-                Next
-              </button>
-              <Link
-                href={`/shop/${artwork.slug}#inquire`}
-                className="inline-flex min-h-11 items-center rounded-sm bg-accent px-5 text-sm font-medium text-on-accent hover:bg-accent-2"
-              >
-                Inquire
-              </Link>
-            </div>
-          </div>
-        </>
-      )}
+        </div>
+      </div>
     </dialog>
   );
 }

@@ -5,9 +5,9 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex min-h-11 items-center rounded-sm border border-ink/30 px-5 text-sm font-medium text-ink hover:border-ink print:hidden"
+      className="inline-flex min-h-12 items-center rounded-full border-2 border-primary px-6 font-label text-sm font-semibold text-primary hover:bg-blush print:hidden"
     >
-      Save as PDF
+      Print or save as PDF
     </button>
   );
 }

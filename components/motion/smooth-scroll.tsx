@@ -2,28 +2,23 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { LIGHT_TOUCH_QUERY, MOTION_OK_QUERY } from "@/lib/motion";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { DESKTOP_MOTION_QUERY } from "@/lib/motion";
 
 export function SmoothScroll() {
   useEffect(() => {
-    const motionAllowed = window.matchMedia(MOTION_OK_QUERY).matches;
-    const lightTouch = window.matchMedia(LIGHT_TOUCH_QUERY).matches;
-    if (!motionAllowed || lightTouch) return;
+    // Touch devices and reduced-motion users keep native scrolling.
+    if (!window.matchMedia(DESKTOP_MOTION_QUERY).matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
 
-    let frame = 0;
-    const tick = (time: number) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(frame);
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
