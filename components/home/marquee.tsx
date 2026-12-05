@@ -1,15 +1,15 @@
-import { Sparkle } from "@/components/illustrations/doodles";
+import { GeometricMark } from "@/components/illustrations/doodles";
 import { artist } from "@/data/artist";
 
 const TERMS = [...artist.mediums, "Painter", "Sculptor", "Visual Arts Teacher", "Event Organizer"];
 
 function MarqueeRun({ hidden = false }: { hidden?: boolean }) {
   return (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-10 pr-10">
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-8 pr-8">
       {TERMS.map((term) => (
-        <li key={term} className="flex items-center gap-10">
-          <span className="font-display text-4xl font-semibold whitespace-nowrap md:text-5xl">{term}</span>
-          <Sparkle className="size-6 text-coral" />
+        <li key={term} className="flex items-center gap-8">
+          <span className="font-display text-4xl font-bold whitespace-nowrap uppercase md:text-5xl">{term}</span>
+          <GeometricMark className="size-6 text-coral" />
         </li>
       ))}
     </ul>

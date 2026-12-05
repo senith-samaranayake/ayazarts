@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Blob, Cloud, Flower, LoopCircle, Sparkle, Squiggle } from "@/components/illustrations/doodles";
+import { ArchSketch, BrushStroke } from "@/components/illustrations/doodles";
 import { ButtonLink } from "@/components/ui/button-link";
 import { artist } from "@/data/artist";
 import { getArtworkBySlug } from "@/data/artworks";
@@ -20,40 +20,41 @@ export function Hero() {
     if (!root || !motionAllowed()) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-hero-line]", { y: 48, opacity: 0, duration: 0.9, ease: EASE_OUT, stagger: 0.12 });
-      gsap.from("[data-hero-portrait]", { scale: 0.9, rotate: -3, opacity: 0, duration: 1.2, ease: EASE_OUT, delay: 0.2 });
-      gsap.from("[data-hero-card]", { y: 60, rotate: 8, opacity: 0, duration: 1.1, ease: EASE_OUT, delay: 0.6 });
-      gsap.to("[data-hero-float]", { y: -14, yoyo: true, repeat: -1, duration: 3.2, ease: "sine.inOut", stagger: 0.4 });
+      gsap.from("[data-hero-line]", { y: 60, opacity: 0, duration: 0.9, ease: EASE_OUT, stagger: 0.12 });
+      gsap.from("[data-hero-portrait]", { x: 40, opacity: 0, duration: 1.1, ease: EASE_OUT, delay: 0.2 });
+      gsap.from("[data-hero-card]", { y: 60, rotate: 6, opacity: 0, duration: 1, ease: EASE_OUT, delay: 0.6 });
     }, root);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={rootRef} aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-20 md:grid-cols-12 md:px-8 md:pt-20 md:pb-28">
-        <div className="flex flex-col gap-8 md:col-span-6">
-          <p data-hero-line className="flex items-center gap-3 font-label text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            <span className="inline-block size-2 rounded-full bg-coral" aria-hidden="true" />
+    <section ref={rootRef} aria-labelledby="hero-title" className="relative overflow-hidden border-b border-border">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pt-12 pb-20 md:grid-cols-12 md:gap-10 md:px-8 md:pt-16 md:pb-28">
+        <div className="flex flex-col gap-7 md:col-span-7">
+          <p data-hero-line className="font-label text-sm font-semibold tracking-[0.3em] text-muted-foreground uppercase">
             Abu Dhabi, UAE
           </p>
 
-          <h1 id="hero-title" className="font-display font-semibold leading-[0.9] text-balance">
-            <span data-hero-line className="block text-[clamp(4.5rem,13vw,10rem)] text-primary">
-              Hello!
+          <h1 id="hero-title" className="font-display leading-[0.8] font-extrabold uppercase">
+            <span data-hero-line className="block text-[clamp(5.5rem,19vw,15rem)] text-primary">
+              Ayaz
             </span>
-            <span data-hero-line className="mt-4 block text-[clamp(2.25rem,6vw,4.5rem)] text-foreground">
-              I&apos;m Ayaz.
+            <span data-hero-line className="relative block w-fit text-[clamp(5.5rem,19vw,15rem)] text-coral">
+              Arts
+              <BrushStroke className="pointer-events-none absolute -bottom-3 left-0 h-5 w-full text-primary md:h-7" />
             </span>
           </h1>
 
-          <p data-hero-line className="max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            {artist.summary}
+          <p data-hero-line className="font-brush text-3xl text-coral -rotate-2 md:text-4xl">
+            colour, contrast &amp; expression
           </p>
 
-          <p data-hero-line className="font-display text-xl font-medium text-foreground">
-            Painter · Sculptor · Professional Visual Arts Teacher · Event Organizer
+          <p data-hero-line className="font-display text-xl font-semibold tracking-wide text-foreground uppercase md:text-2xl">
+            Painter · Sculptor · Visual Arts Teacher · Event Organizer
           </p>
+
+          <p data-hero-line className="max-w-xl text-lg leading-relaxed text-muted-foreground">{artist.summary}</p>
 
           <div data-hero-line className="flex flex-wrap gap-4">
             <ButtonLink href="/gallery" variant="primary">
@@ -65,45 +66,41 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md md:col-span-6 md:max-w-none">
-          <Cloud data-hero-float className="pointer-events-none absolute -top-10 -left-6 w-36 text-muted-blue md:w-48" />
-          <Blob className="pointer-events-none absolute -right-8 top-6 w-56 text-blush md:w-72" />
-          <Flower data-hero-float className="pointer-events-none absolute -top-4 right-4 size-16 text-coral md:size-24" />
-          <Sparkle data-hero-float className="pointer-events-none absolute top-1/3 -left-4 size-8 text-beige" />
-          <LoopCircle className="pointer-events-none absolute -bottom-6 -right-2 hidden w-40 text-primary md:block" />
+        <div className="relative mx-auto w-full max-w-md md:col-span-5 md:max-w-none">
+          <ArchSketch className="pointer-events-none absolute -top-12 -right-4 hidden w-36 text-primary/40 md:block" />
 
-          <div data-hero-portrait className="relative aspect-square overflow-hidden rounded-t-full rounded-b-[2.5rem] border-8 border-paper bg-surface shadow-[10px_10px_0_var(--coral)]">
-            <Image
-              src="/assets/img/about.jpg"
-              alt={`Portrait of ${artist.name}, visual artist`}
-              width={1200}
-              height={1200}
-              priority
-              sizes="(min-width: 768px) 40vw, 90vw"
-              className="h-full w-full object-cover"
-            />
+          <div data-hero-portrait className="relative">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-coral" />
+            <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+              <Image
+                src="/assets/img/hhhh.jpg"
+                alt={`${artist.name} painting in his studio with a palette of acrylic colours`}
+                fill
+                priority
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+            </div>
           </div>
 
           {artwork && (
             <figure
               data-hero-card
-              className="absolute -bottom-10 -left-4 w-36 rotate-[-6deg] rounded-2xl border-4 border-paper bg-card p-2 shadow-lg md:-left-12 md:w-48"
+              className="absolute -bottom-8 -left-4 w-40 -rotate-3 border-4 border-paper bg-card p-2 shadow-xl md:-left-10 md:w-52"
             >
               <Image
                 src={artwork.image.src}
                 alt={altText(artwork)}
                 width={artwork.image.width}
                 height={artwork.image.height}
-                sizes="200px"
-                className="h-auto w-full rounded-xl"
+                sizes="210px"
+                className="h-auto w-full"
               />
-              <figcaption className="px-1 pt-2 font-label text-xs font-semibold text-muted-foreground">
+              <figcaption className="px-1 pt-2 font-label text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 {artwork.title}
               </figcaption>
             </figure>
           )}
-
-          <Squiggle data-hero-float className="pointer-events-none absolute -right-2 bottom-2 w-24 text-coral md:w-32" />
         </div>
       </div>
     </section>

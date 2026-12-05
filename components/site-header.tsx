@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Flower } from "@/components/illustrations/doodles";
+import { GeometricMark } from "@/components/illustrations/doodles";
 import { cn } from "@/lib/format";
 import { NAV_LINKS } from "@/lib/site";
 
@@ -14,16 +14,16 @@ export function SiteHeader() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-20 md:px-8">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="group flex items-center gap-2 font-display text-2xl font-semibold text-foreground"
+          className="group flex items-center gap-3 font-display text-3xl leading-none font-bold text-foreground uppercase"
         >
-          <Flower className="size-8 text-coral transition-transform duration-500 group-hover:rotate-45" />
+          <GeometricMark className="size-8 text-coral transition-transform duration-500 group-hover:rotate-12" />
           <span>
-            Ayaz <span className="text-primary">Arts</span>
+            Ayaz <span className="text-coral">Arts</span>
           </span>
         </Link>
 
@@ -37,8 +37,10 @@ export function SiteHeader() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors",
-                      active ? "bg-blush text-foreground" : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                      "inline-flex min-h-11 items-center px-4 font-label text-sm font-semibold tracking-[0.12em] uppercase transition-colors",
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {link.label}
@@ -54,7 +56,7 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() => setMenuOpen((open) => !open)}
-          className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground md:hidden"
+          className="inline-flex min-h-11 items-center border-2 border-primary px-5 font-label text-sm font-semibold tracking-[0.12em] text-primary uppercase md:hidden"
         >
           {menuOpen ? "Close" : "Menu"}
           <span className="sr-only"> navigation</span>
@@ -62,7 +64,7 @@ export function SiteHeader() {
       </div>
 
       <nav id="mobile-nav" aria-label="Mobile" hidden={!menuOpen} className="border-t border-border bg-background md:hidden">
-        <ul className="grid gap-1 p-4">
+        <ul className="grid gap-px p-4">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
             return (
@@ -72,8 +74,8 @@ export function SiteHeader() {
                   onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-12 items-center rounded-2xl px-4 font-display text-xl font-medium",
-                    active ? "bg-blush text-foreground" : "text-foreground hover:bg-surface",
+                    "flex min-h-12 items-center px-4 font-display text-2xl font-bold uppercase",
+                    active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-surface",
                   )}
                 >
                   {link.label}

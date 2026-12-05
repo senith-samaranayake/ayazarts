@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cloud, Sparkle, Squiggle } from "@/components/illustrations/doodles";
+import { ArchSketch } from "@/components/illustrations/doodles";
 import { artist } from "@/data/artist";
 import { NAV_LINKS } from "@/lib/site";
 
@@ -8,20 +8,19 @@ export function SiteFooter() {
 
   return (
     <footer className="relative mt-24 overflow-hidden bg-primary text-primary-foreground">
-      <Cloud className="pointer-events-none absolute -top-6 right-6 hidden w-40 text-coral/30 md:block" />
-      <Sparkle className="pointer-events-none absolute top-10 left-1/3 hidden size-8 text-coral md:block" />
+      <ArchSketch className="pointer-events-none absolute right-6 bottom-0 hidden w-56 text-primary-foreground/15 lg:block" />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-3 md:px-8">
-        <div className="flex flex-col gap-4">
-          <p className="font-display text-4xl font-semibold">
-            Ayaz <span className="text-blush">Arts</span>
+        <div className="flex flex-col gap-5">
+          <p className="font-display text-6xl leading-[0.85] font-extrabold uppercase">
+            Ayaz
+            <span className="block text-coral">Arts</span>
           </p>
           <p className="max-w-sm text-base leading-relaxed text-primary-foreground/85">{artist.tagline}</p>
-          <Squiggle className="w-28 text-coral" />
         </div>
 
         <div className="flex flex-col gap-3 text-base">
-          <p className="font-label text-sm font-medium tracking-[0.18em] text-blush uppercase">Contact</p>
+          <p className="font-label text-sm font-semibold tracking-[0.2em] text-coral uppercase">Contact</p>
           <a className="min-h-11 underline-offset-4 hover:underline" href={`mailto:${artist.email}`}>
             {artist.email}
           </a>
@@ -36,7 +35,7 @@ export function SiteFooter() {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={link.href}>
+                  <Link className="inline-flex min-h-11 items-center font-label font-semibold tracking-wide uppercase underline-offset-4 hover:underline" href={link.href}>
                     {link.label}
                   </Link>
                 </li>
@@ -51,7 +50,7 @@ export function SiteFooter() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full border border-primary-foreground/30 px-4 text-sm font-medium hover:bg-primary-foreground hover:text-primary"
+                  className="inline-flex min-h-11 items-center border border-primary-foreground/40 px-4 text-sm font-semibold hover:bg-primary-foreground hover:text-primary"
                 >
                   {social.label}
                   <span className="sr-only"> (opens in a new tab)</span>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fredoka, Playfair_Display, Poppins } from "next/font/google";
+import { Barlow_Condensed, Caveat_Brush, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,32 +7,23 @@ import { SiteHeader } from "@/components/site-header";
 import { artist } from "@/data/artist";
 import { SITE_URL } from "@/lib/site";
 
-const fredoka = Fredoka({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-fredoka",
-  weight: ["400", "500", "600", "700"],
+const barlow = Barlow_Condensed({
+  subsets: ["latin"],
+  variable: "--font-barlow",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
-const poppins = Poppins({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600"],
+const caveatBrush = Caveat_Brush({
+  subsets: ["latin"],
+  variable: "--font-caveat-brush",
+  weight: "400",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-playfair",
-  style: ["normal", "italic"],
-  weight: ["400", "600"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-dm-sans",
-  weight: ["400", "500", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -61,8 +52,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff8f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#1d2141" },
+    { media: "(prefers-color-scheme: light)", color: "#f4ecdd" },
+    { media: "(prefers-color-scheme: dark)", color: "#13172a" },
   ],
 };
 
@@ -70,12 +61,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${fredoka.variable} ${poppins.variable} ${playfair.variable} ${dmSans.variable} h-full antialiased`}
+      className={`${barlow.variable} ${caveatBrush.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
           Skip to content
         </a>

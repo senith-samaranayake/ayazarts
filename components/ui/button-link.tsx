@@ -13,7 +13,7 @@ type ButtonLinkProps = {
 };
 
 const BASE =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-label text-sm font-semibold tracking-wide transition duration-300 ease-out motion-reduce:transition-none";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 py-3 font-label text-sm font-semibold tracking-wide transition duration-300 ease-out motion-reduce:transition-none";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-foreground shadow-[5px_5px_0_var(--coral)] hover:-translate-y-0.5",

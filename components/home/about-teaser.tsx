@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDoodle, BrushUnderline, Flower } from "@/components/illustrations/doodles";
+import { ArchSketch } from "@/components/illustrations/doodles";
 import { ButtonLink } from "@/components/ui/button-link";
 import { artist } from "@/data/artist";
 
@@ -7,31 +7,37 @@ export function AboutTeaser() {
   const telephone = artist.phone.replace(/\s/g, "");
 
   return (
-    <section aria-labelledby="about-teaser-title" className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 md:grid-cols-2 md:px-8">
+    <section
+      aria-labelledby="about-teaser-title"
+      className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 md:grid-cols-2 md:px-8"
+    >
       <div className="relative mx-auto w-full max-w-md">
-        <Flower className="pointer-events-none absolute -top-10 -left-8 size-24 text-coral" />
-        <div className="relative rotate-2 rounded-[2rem] border-8 border-paper bg-card p-3 shadow-[8px_8px_0_var(--muted-blue)]">
-          <Image
-            src="/assets/img/about.jpg"
-            alt={`Portrait of ${artist.name}`}
-            width={1200}
-            height={1200}
-            sizes="(min-width: 768px) 40vw, 90vw"
-            className="h-auto w-full rounded-[1.4rem]"
-          />
+        <ArchSketch className="pointer-events-none absolute -top-14 -right-8 w-32 text-primary/40" />
+        <div className="relative">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-primary" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+            <Image
+              src="/assets/img/about.jpg"
+              alt={`${artist.name} beside one of his portrait paintings on an easel`}
+              fill
+              sizes="(min-width: 768px) 40vw, 90vw"
+              className="object-cover"
+            />
+          </div>
         </div>
-        <ArrowDoodle className="pointer-events-none absolute -right-6 -bottom-10 w-24 text-primary md:w-28" />
       </div>
 
       <div className="flex flex-col gap-7">
-        <p className="font-label text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">About the artist</p>
-        <div className="relative w-fit">
-          <h2 id="about-teaser-title" className="font-display text-7xl leading-none font-semibold text-primary md:text-8xl">
-            Hello.
+        <p className="font-label text-sm font-semibold tracking-[0.3em] text-muted-foreground uppercase">
+          About the artist
+        </p>
+        <div>
+          <p className="font-brush text-4xl text-coral -rotate-2">Hello!</p>
+          <h2 id="about-teaser-title" className="font-display text-[clamp(4rem,9vw,7rem)] leading-[0.85] font-extrabold uppercase">
+            I&apos;m <span className="text-primary">Ayaz.</span>
           </h2>
-          <BrushUnderline className="absolute -bottom-3 left-0 h-3 w-full text-coral" />
         </div>
-        <p className="font-display text-2xl leading-snug font-medium">{artist.summary}</p>
+        <p className="font-display text-2xl leading-snug font-semibold text-foreground">{artist.summary}</p>
         <p className="text-base leading-relaxed text-muted-foreground">{artist.bio[0]}</p>
 
         <ul className="flex flex-col gap-2 text-base">
