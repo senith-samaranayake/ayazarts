@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Caveat_Brush, Inter } from "next/font/google";
+import { Inter, Syne } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,17 +7,10 @@ import { SiteHeader } from "@/components/site-header";
 import { artist } from "@/data/artist";
 import { SITE_URL } from "@/lib/site";
 
-const barlow = Barlow_Condensed({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-barlow",
+  variable: "--font-syne",
   weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const caveatBrush = Caveat_Brush({
-  subsets: ["latin"],
-  variable: "--font-caveat-brush",
-  weight: "400",
   display: "swap",
 });
 
@@ -51,22 +44,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4ecdd" },
-    { media: "(prefers-color-scheme: dark)", color: "#13172a" },
-  ],
+  themeColor: "#f4f2ec",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${barlow.variable} ${caveatBrush.variable} ${inter.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${syne.variable} ${inter.variable} h-full bg-background antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
           Skip to content
         </a>

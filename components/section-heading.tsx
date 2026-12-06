@@ -1,24 +1,24 @@
-import { cn } from "@/lib/format";
+import type { ReactNode } from "react";
 
 type SectionHeadingProps = {
-  index?: string;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   id?: string;
-  align?: "left" | "center";
-  className?: string;
+  level?: "h1" | "h2";
 };
 
-export function SectionHeading({ index, eyebrow, title, id, align = "left", className }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, id, level = "h2" }: SectionHeadingProps) {
+  const Heading = level;
+
   return (
-    <div className={cn("flex flex-col gap-3", align === "center" && "items-center text-center", className)}>
-      <p className="flex items-center gap-3 font-label text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">
-        {index && <span className="font-display text-lg tracking-normal text-coral">{index}</span>}
+    <div className="flex flex-col gap-5">
+      <p className="inline-flex w-fit items-center gap-3 text-sm font-semibold opacity-80">
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-current" />
         {eyebrow}
       </p>
-      <h2 id={id} className="font-display text-4xl leading-[1.05] font-semibold text-balance md:text-6xl">
+      <Heading id={id} className="font-display text-4xl leading-[1.02] font-bold text-balance md:text-6xl">
         {title}
-      </h2>
+      </Heading>
     </div>
   );
 }

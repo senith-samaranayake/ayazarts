@@ -1,44 +1,55 @@
 import Image from "next/image";
-import { ArchSketch, GeometricMark } from "@/components/illustrations/doodles";
+import { SectionHeading } from "@/components/section-heading";
 import { artist } from "@/data/artist";
+import { journey } from "@/data/copy";
 
 export function AboutIntro() {
   return (
-    <section aria-labelledby="about-title" className="mx-auto grid max-w-7xl items-center gap-14 px-5 pt-14 pb-24 md:grid-cols-12 md:px-8 md:pt-20">
-      <div className="flex flex-col gap-7 md:col-span-7">
-        <p className="font-label text-sm font-semibold tracking-[0.3em] text-muted-foreground uppercase">About</p>
-        <div>
-          <p className="font-brush text-4xl text-coral -rotate-2">Hi there!</p>
-          <h1 id="about-title" className="font-display text-[clamp(4.5rem,11vw,8.5rem)] leading-[0.82] font-extrabold uppercase text-balance">
-            I&apos;m <span className="text-primary">Ayaz.</span>
-          </h1>
+    <section aria-labelledby="about-title" className="mx-auto max-w-7xl px-5 pt-12 pb-24 md:px-8 md:pt-16">
+      <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-10 lg:col-span-6">
+          <SectionHeading
+            level="h1"
+            eyebrow="About"
+            title={
+              <>
+                Painter, sculptor and <span className="bg-accent px-2">teacher.</span>
+              </>
+            }
+            id="about-title"
+          />
+          <p className="text-xl leading-relaxed">{artist.summary}</p>
+
+          <ol aria-label="Life and career timeline" className="flex flex-col gap-4 border-l-2 border-border pl-6">
+            {journey.map((item) => (
+              <li key={item.year} className="grid grid-cols-[5rem_1fr] gap-4">
+                <span className="font-display text-xl font-bold">{item.year}</span>
+                <span className="text-base">{item.label}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <p className="font-display text-2xl font-semibold tracking-wide text-foreground uppercase">{artist.subline}</p>
-        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{artist.summary}</p>
 
-        <ul className="flex flex-wrap gap-3">
-          <li className="border border-primary px-4 py-2 font-label text-sm font-semibold tracking-wide uppercase">Born in {artist.birthplace}</li>
-          <li className="bg-primary px-4 py-2 font-label text-sm font-semibold tracking-wide text-primary-foreground uppercase">{artist.basedIn}</li>
-          <li className="bg-beige px-4 py-2 font-label text-sm font-semibold tracking-wide uppercase">{artist.availability}</li>
-        </ul>
-      </div>
-
-      <div className="relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
-        <ArchSketch className="pointer-events-none absolute -top-12 -right-6 hidden w-44 text-primary/40 md:block" />
-        <GeometricMark className="pointer-events-none absolute -bottom-6 -left-6 size-20 text-coral" />
-        <div className="relative">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-coral" />
-          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+        <div className="relative lg:col-span-6">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-surface">
             <Image
               src="/assets/img/about.jpg"
-              alt={`Portrait of ${artist.name} beside one of his paintings`}
+              alt="Ayaz Ekici painting a colourful portrait on an easel"
               fill
               priority
-              sizes="(min-width: 768px) 35vw, 80vw"
+              sizes="(min-width: 1024px) 45vw, 92vw"
               className="object-cover"
             />
           </div>
         </div>
+      </div>
+
+      <div className="mt-20 grid gap-8 border-t border-border pt-12 md:grid-cols-2">
+        {artist.bio.map((paragraph) => (
+          <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
+            {paragraph}
+          </p>
+        ))}
       </div>
     </section>
   );

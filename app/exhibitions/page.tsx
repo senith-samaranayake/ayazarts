@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
 import { ExhibitionsList } from "@/components/exhibitions/exhibitions-list";
+import { SectionHeading } from "@/components/section-heading";
 
 export const metadata: Metadata = {
   title: "Exhibitions",
-  description: "Exhibitions, workshops and press coverage by Ayaz Ekici.",
+  description: "Group shows, school exhibitions and virtual galleries by Ayaz Ekici in Türkiye and the UAE.",
 };
 
 export default function ExhibitionsPage() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-14 pb-24 md:px-8 md:pt-20">
-      <header className="mb-14 flex max-w-3xl flex-col gap-6">
-        <p className="font-label text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">Exhibitions and press</p>
-        <h1 className="font-display text-6xl leading-[0.95] font-semibold text-balance md:text-8xl">
-          Shows and <span className="text-coral">press</span>
-        </h1>
-      </header>
-
+    <section className="mx-auto max-w-6xl px-5 pt-12 pb-24 md:px-8 md:pt-16">
+      <div className="mb-16 flex flex-col gap-6">
+        <SectionHeading
+          level="h1"
+          eyebrow="Exhibitions"
+          title={
+            <>
+              Shows and <span className="bg-accent px-2">press.</span>
+            </>
+          }
+        />
+        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Group shows, school exhibitions and virtual galleries across Türkiye and the UAE.
+        </p>
+      </div>
       <ExhibitionsList />
     </section>
   );

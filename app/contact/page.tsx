@@ -1,28 +1,40 @@
 import type { Metadata } from "next";
 import { ContactDetails } from "@/components/contact/contact-details";
-import { ContactForm } from "@/components/contact/contact-form";
-import { contactIntro } from "@/data/copy";
+import { InquiryForm } from "@/components/inquiry/inquiry-form";
+import { SectionHeading } from "@/components/section-heading";
+import { contactIntro, workshopBand } from "@/data/copy";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: contactIntro,
+  description: "Send a message to Ayaz Ekici about a painting, a commission or a workshop.",
 };
 
 export default function ContactPage() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-14 pb-24 md:px-8 md:pt-20">
-      <div className="grid gap-16 md:grid-cols-12">
-        <header className="flex flex-col gap-6 md:col-span-5">
-          <p className="font-label text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">Contact</p>
-          <h1 className="font-display text-6xl leading-[0.95] font-semibold text-balance md:text-7xl">
-            Let&apos;s <span className="text-primary">talk.</span>
-          </h1>
+    <section className="mx-auto max-w-7xl px-5 pt-12 pb-24 md:px-8 md:pt-16">
+      <div className="grid gap-16 lg:grid-cols-12">
+        <div className="flex flex-col gap-10 lg:col-span-5">
+          <SectionHeading
+            level="h1"
+            eyebrow="Contact"
+            title={
+              <>
+                Let&apos;s <span className="bg-accent px-2">talk.</span>
+              </>
+            }
+          />
           <p className="text-lg leading-relaxed text-muted-foreground">{contactIntro}</p>
           <ContactDetails />
-        </header>
+          <section aria-labelledby="workshop-title" className="flex flex-col gap-3 rounded-[2rem] bg-surface p-8">
+            <h2 id="workshop-title" className="font-display text-2xl font-bold">
+              {workshopBand.title}
+            </h2>
+            <p className="text-base leading-relaxed">{workshopBand.body}</p>
+          </section>
+        </div>
 
-        <div className="md:col-span-7">
-          <ContactForm />
+        <div className="rounded-[2.5rem] bg-card p-6 md:p-10 lg:col-span-6 lg:col-start-7">
+          <InquiryForm kind="contact" submitLabel="Send message" />
         </div>
       </div>
     </section>

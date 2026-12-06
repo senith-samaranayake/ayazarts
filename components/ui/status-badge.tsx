@@ -1,18 +1,18 @@
-import { statusLabel } from "@/lib/artwork";
 import type { ArtworkStatus } from "@/data/artworks";
+import { statusLabel } from "@/lib/artwork";
 import { cn } from "@/lib/format";
 
 const STATUS_STYLES: Record<ArtworkStatus, string> = {
-  available: "bg-muted-blue text-primary",
-  reserved: "bg-beige text-foreground",
-  sold: "bg-blush text-foreground",
+  available: "bg-accent text-accent-foreground",
+  reserved: "bg-muted text-foreground",
+  sold: "bg-primary text-primary-foreground",
 };
 
 export function StatusBadge({ status, className }: { status: ArtworkStatus; className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 font-label text-xs font-bold tracking-wider uppercase",
+        "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide",
         STATUS_STYLES[status],
         className,
       )}

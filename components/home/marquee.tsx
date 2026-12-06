@@ -1,15 +1,14 @@
-import { GeometricMark } from "@/components/illustrations/doodles";
 import { artist } from "@/data/artist";
 
-const TERMS = [...artist.mediums, "Painter", "Sculptor", "Visual Arts Teacher", "Event Organizer"];
+const ITEMS = [...artist.mediums, "Painter", "Sculptor", "Visual Arts Teacher", "Event Organizer"];
 
-function MarqueeRun({ hidden = false }: { hidden?: boolean }) {
+function MarqueeCopy({ hidden }: { hidden: boolean }) {
   return (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-8 pr-8">
-      {TERMS.map((term) => (
-        <li key={term} className="flex items-center gap-8">
-          <span className="font-display text-4xl font-bold whitespace-nowrap uppercase md:text-5xl">{term}</span>
-          <GeometricMark className="size-6 text-coral" />
+    <ul aria-hidden={hidden} className="flex shrink-0 items-center gap-10 pr-10">
+      {ITEMS.map((item) => (
+        <li key={item} className="flex items-center gap-10 font-display text-3xl font-bold md:text-5xl">
+          {item}
+          <span aria-hidden="true" className="size-4 rounded-full bg-accent" />
         </li>
       ))}
     </ul>
@@ -18,12 +17,11 @@ function MarqueeRun({ hidden = false }: { hidden?: boolean }) {
 
 export function Marquee() {
   return (
-    <div className="relative -rotate-1 overflow-hidden bg-primary py-6 text-primary-foreground">
-      <p className="sr-only">Mediums and roles: {TERMS.join(", ")}</p>
-      <div className="flex w-max animate-marquee">
-        <MarqueeRun />
-        <MarqueeRun hidden />
+    <section aria-label="Mediums and roles" className="overflow-hidden bg-primary py-6 text-primary-foreground">
+      <div className="animate-marquee flex w-max">
+        <MarqueeCopy hidden={false} />
+        <MarqueeCopy hidden />
       </div>
-    </div>
+    </section>
   );
 }

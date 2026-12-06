@@ -1,25 +1,15 @@
-import { GeometricMark } from "@/components/illustrations/doodles";
 import { artist } from "@/data/artist";
 
 export function StatementSection() {
-  const [lead, ...rest] = artist.statement;
-
   return (
-    <section aria-labelledby="statement-title" className="border-y border-border bg-surface py-24">
-      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 md:px-8">
-        <div className="flex items-start gap-5">
-          <GeometricMark className="mt-2 size-10 shrink-0 text-coral" />
-          <h2 id="statement-title" className="sr-only">
-            Artist statement
-          </h2>
-          <p className="font-display text-4xl leading-[0.95] font-bold text-balance uppercase md:text-6xl">{lead}</p>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-2 md:gap-12">
-          {rest.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)} className="text-lg leading-relaxed text-foreground">
-              {paragraph}
-            </p>
+    <section aria-labelledby="statement-title" className="bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-24 md:px-8 lg:grid-cols-12">
+        <h2 id="statement-title" className="font-display text-4xl leading-[1.05] font-bold lg:col-span-4">
+          My artistic statement
+        </h2>
+        <div className="flex flex-col gap-6 text-lg leading-relaxed lg:col-span-7 lg:col-start-6">
+          {artist.statement.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
       </div>

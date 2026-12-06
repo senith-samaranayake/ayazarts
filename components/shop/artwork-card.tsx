@@ -9,7 +9,7 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
     <article className="group flex flex-col gap-5">
       <Link
         href={`/shop/${artwork.slug}`}
-        className="relative block overflow-hidden rounded-[2rem] bg-surface p-3 transition-transform duration-500 group-hover:-rotate-1 motion-reduce:transition-none"
+        className="block overflow-hidden rounded-[2rem] bg-card p-3 transition-transform duration-500 group-hover:-translate-y-1 motion-reduce:transition-none"
       >
         <Image
           src={artwork.image.src}
@@ -23,7 +23,7 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
 
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="font-display text-2xl leading-tight font-semibold">
+          <h2 className="font-display text-2xl leading-tight font-bold">
             <Link href={`/shop/${artwork.slug}`} className="underline-offset-4 hover:underline">
               {artwork.title}
             </Link>
@@ -33,7 +33,7 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
         <p className="text-sm text-muted-foreground">
           {artwork.medium} · {formatSize(artwork)}
         </p>
-        <p className="font-label text-base font-semibold text-primary">{priceLabel(artwork)}</p>
+        <p className="text-base font-semibold">{priceLabel(artwork)}</p>
       </div>
     </article>
   );

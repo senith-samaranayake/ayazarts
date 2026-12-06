@@ -1,34 +1,32 @@
-import { SkillMeters } from "@/components/motion/skill-meters";
-import { SectionHeading } from "@/components/section-heading";
 import { artist } from "@/data/artist";
-import { cn } from "@/lib/format";
-
-const CHIP_COLORS = ["bg-coral text-on-coral", "bg-blush", "bg-muted-blue text-primary", "bg-beige"];
 
 export function SkillsSection() {
   return (
-    <section aria-labelledby="skills-title" className="bg-surface py-24">
-      <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-12 md:px-8">
-        <div className="flex flex-col gap-10 md:col-span-5">
-          <SectionHeading index="03" eyebrow="Mediums" title="Skills and tools" id="skills-title" />
-          <ul className="flex flex-wrap gap-3">
-            {artist.mediums.map((medium, index) => (
-              <li
-                key={medium}
-                className={cn(
-                  "rounded-full px-5 py-3 font-display text-xl font-medium",
-                  CHIP_COLORS[index % CHIP_COLORS.length],
-                )}
+    <section aria-labelledby="skills-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <h2 id="skills-title" className="font-display text-4xl font-bold lg:col-span-4">
+          Skills and languages
+        </h2>
+        <ul className="flex flex-col gap-6 lg:col-span-7 lg:col-start-6">
+          {artist.skills.map((skill) => (
+            <li key={skill.name} className="flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-lg font-semibold">{skill.name}</span>
+                <span className="text-sm text-muted-foreground">{skill.note ?? `${skill.level}%`}</span>
+              </div>
+              <div
+                role="progressbar"
+                aria-label={skill.name}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={skill.level}
+                className="h-3 overflow-hidden rounded-full bg-muted"
               >
-                {medium}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="md:col-span-7">
-          <SkillMeters skills={artist.skills} />
-        </div>
+                <div className="h-full rounded-full bg-primary" style={{ width: `${skill.level}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
